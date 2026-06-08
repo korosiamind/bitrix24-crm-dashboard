@@ -150,34 +150,34 @@ const NAV_CONFIG = [
   {
     type: 'group', label: 'Воронка 1', icon: 'heart',
     items: [
-      { type: 'deals_pipeline', label: 'Подраздел 1', catName: 'Название категории 1', icon: 'calendar' },
-      { type: 'deals_pipeline', label: 'Подраздел 2', catName: 'Название категории 2', icon: 'key'      },
+      { type: 'deals_pipeline', label: 'Новые клиенты', catName: 'Новые клиенты', icon: 'calendar' },
+      { type: 'deals_pipeline', label: 'Партнёры',      catName: 'Партнёры',      icon: 'handshake' },
     ],
   },
   {
     type: 'group', label: 'Воронка 2', icon: 'map-pin',
     items: [
-      { type: 'deals_pipeline', label: 'Подраздел 1', catName: 'Название категории 3', icon: 'trending' },
+      { type: 'deals_pipeline', label: 'Крупные сделки', catName: 'Крупные сделки', icon: 'trending' },
     ],
   },
   {
     type: 'group', label: 'Воронка 3', icon: 'star',
     items: [
-      { type: 'deals_pipeline', label: 'Подраздел 1', catName: 'Название категории 4', icon: 'handshake' },
+      { type: 'deals_pipeline', label: 'Тендеры', catName: 'Тендеры', icon: 'briefcase' },
     ],
   },
   {
     type: 'group', label: 'Программы', icon: 'star',
     items: [
-      { type: 'smart', name: 'Смарт-процесс 1', icon: 'briefcase' },
-      { type: 'smart', name: 'Смарт-процесс 2', icon: 'book'      },
-      { type: 'smart', name: 'Смарт-процесс 3', icon: 'users'     },
+      { type: 'smart', name: 'Сопровождение', icon: 'briefcase' },
+      { type: 'smart', name: 'Обучение',      icon: 'book'      },
+      { type: 'smart', name: 'Наставничество', icon: 'users'    },
     ],
   },
   {
     type: 'group', label: 'HR', icon: 'user',
     items: [
-      { type: 'smart',          name: 'Отпуск / командировки / обучение', icon: 'plane' },
+      { type: 'smart',          name: 'Отпуск и командировки', icon: 'plane' },
       { type: 'deals_pipeline', label: 'Волонтеры', catName: 'Волонтеры', icon: 'heart' },
     ],
   },
@@ -186,7 +186,7 @@ const NAV_CONFIG = [
     items: [
       { type: 'smart', name: 'Документооборот',      icon: 'file'         },
       { type: 'smart', name: 'Генератор документов', icon: 'file-plus'    },
-      { type: 'smart', name: 'Счет на оплату',       icon: 'credit-card'  },
+      { type: 'smart', name: 'Счёт на оплату',       icon: 'credit-card'  },
     ],
   },
 ];

@@ -1,4 +1,7 @@
+import { mockLeads, mockDeals, mockCategories, mockSmartTypes, mockSmartItems, mockUsers } from '../data/mockData.js';
+
 const BASE = import.meta.env.VITE_B24_WEBHOOK ?? '/api/b24';
+const USE_MOCK = !import.meta.env.VITE_B24_WEBHOOK;
 
 // ---------------------------------------------------------------------------
 // Low-level helpers
@@ -223,6 +226,7 @@ function normalizeDeal(deal, stageInfo, userMap, contactMap) {
 // ---------------------------------------------------------------------------
 
 export async function fetchLeads() {
+  if (USE_MOCK) return mockLeads;
   const [rawLeads, statusInfo, sourceInfo] = await Promise.all([
     fetchAll('crm.lead.list', {
       select: ['ID', 'TITLE', 'NAME', 'LAST_NAME', 'PHONE', 'EMAIL',
@@ -237,6 +241,7 @@ export async function fetchLeads() {
 }
 
 export async function fetchDeals() {
+  if (USE_MOCK) return mockDeals;
   const rawDeals = await fetchAll('crm.deal.list', {
     select: ['ID', 'TITLE', 'COMPANY_TITLE', 'CONTACT_ID', 'STAGE_ID',
              'CATEGORY_ID', 'ASSIGNED_BY_ID', 'DATE_CREATE', 'DATE_MODIFY'],
@@ -325,6 +330,7 @@ function normalizeSmartItem(item, stageMap, userMap) {
 }
 
 export async function fetchSmartProcessTypes() {
+  if (USE_MOCK) return mockSmartTypes;
   try {
     const data = await call('crm.type.list', {});
     return (data.result?.types ?? []).map(t => ({
@@ -337,6 +343,7 @@ export async function fetchSmartProcessTypes() {
 }
 
 export async function fetchSmartItems(entityTypeId) {
+  if (USE_MOCK) return mockSmartItems[entityTypeId] ?? [];
   const rawItems = await fetchAll('crm.item.list', {
     entityTypeId,
     select: ['id', 'title', 'stageId', 'assignedById', 'createdTime', 'updatedTime'],
@@ -528,6 +535,7 @@ export async function fetchDiaryItems(listId) {
 }
 
 export async function fetchAllUsers() {
+  if (USE_MOCK) return mockUsers;
   try {
     const items = await fetchAll('user.get', {
       filter: { ACTIVE: 'Y' },
@@ -560,6 +568,7 @@ export async function setAppPermissions(perms) {
 }
 
 export async function fetchDealCategories() {
+  if (USE_MOCK) return mockCategories;
   try {
     const data = await call('crm.dealcategory.list', {});
     const cats = data.result ?? [];
